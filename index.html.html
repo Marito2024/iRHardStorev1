@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>iR Hard Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fuente moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #1e1f26, #2a2c36);
+      color: white;
+    }
+
+    header {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 15px;
+      text-align: center;
+      transition: 0.3s;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .product h3 {
+      margin: 10px 0 5px;
+      font-weight: 400;
+    }
+
+    .price {
+      color: #00ffae;
+      font-weight: 600;
+    }
+
+    button {
+      background: linear-gradient(135deg, #00ffae, #00cfff);
+      color: black;
+      border: none;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    .cart {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🚀 iR Hard Store</h1>
+</header>
+
+<div class="cart" onclick="verCarrito()">🛒 (<span id="count">0</span>)</div>
+
+<div class="container" id="productos"></div>
+
+<script>
+  const productos = [
+    {
+      nombre: "Cable HDMI 3m",
+      precio: 5000,
+      img: "https://via.placeholder.com/200"
+    },
+    {
+      nombre: "Cable USB Impresora",
+      precio: 3000,
+      img: "https://via.placeholder.com/200"
+    },
+    {
+      nombre: "Luz RGB Clip",
+      precio: 7000,
+      img: "https://via.placeholder.com/200"
+    }
+  ];
+
+  let carrito = [];
+
+  function renderProductos() {
+    const cont = document.getElementById("productos");
+    cont.innerHTML = "";
+
+    productos.forEach((p, i) => {
+      cont.innerHTML += `
+        <div class="product">
+          <img src="${p.img}">
+          <h3>${p.nombre}</h3>
+          <div class="price">$${p.precio}</div>
+          <button onclick="agregar(${i})">Agregar</button>
+        </div>
+      `;
+    });
+  }
+
+  function agregar(i) {
+    carrito.push(productos[i]);
+    document.getElementById("count").innerText = carrito.length;
+  }
+
+  function verCarrito() {
+    let total = 0;
+    let texto = "Carrito:\n\n";
+
+    carrito.forEach(p => {
+      texto += p.nombre + " - $" + p.precio + "\n";
+      total += p.precio;
+    });
+
+    texto += "\nTotal: $" + total;
+    alert(texto);
+  }
+
+  renderProductos();
+</script>
+
+</body>
+</html>
